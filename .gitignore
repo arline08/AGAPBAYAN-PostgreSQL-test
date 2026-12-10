@@ -1,0 +1,20 @@
+# Local database credentials
+/config/database.php
+
+# Uploaded profile images
+/uploads/profile/*
+!/uploads/profile/.gitkeep
+
+.env
+.env.*
+database_credentials.php
+agapbayan-private/
+uploads/
+*.zip
+*.bak
+*.backup
+*.dump
+*.log
+*.sql
+
+/config/database.php

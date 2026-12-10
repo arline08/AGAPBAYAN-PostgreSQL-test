@@ -1,0 +1,6 @@
+<?php
+require __DIR__.'/portal.php'; require __DIR__.'/resident.php'; $rows=null; $error='';
+if($_SERVER['REQUEST_METHOD']==='POST') try { $rows=resident_action(false,function($db,$id){$s=$db->prepare('SELECT * FROM public.get_resident_reports(CAST(? AS integer))');$s->execute([$id]);return $s->fetchAll();}); } catch(Throwable $e){$error=($e instanceof RuntimeException && !($e instanceof PDOException))?$e->getMessage():'Tracking temporarily unavailable.';}
+portal_start('Track My Reports','Verify your profile to view your submitted concerns.'); ?>
+<form method="post" class="portal-panel portal-form"><input type="hidden" name="csrf" value="<?=ge(guest_token())?>"><?php resident_fields(); ?><button class="guest-login-button">Search reports</button><?php if($error):?><p role="alert" class="portal-error"><?=ge($error)?></p><?php endif;?></form>
+<?php if($rows!==null):?><section class="portal-panel"><h2><?=count($rows)?> reports found</h2><?php foreach($rows as $r):?><article class="portal-schedule"><h3><?=ge($r['concern'])?></h3><span class="guest-status"><?=ge($r['report_status'])?></span><p><?=ge($r['purok'])?> · <?=ge($r['submitted_at'])?></p><p><?=ge($r['description'])?></p></article><?php endforeach;?><p>Status reflects staff review, not a medical diagnosis.</p></section><?php endif; portal_end(); ?>
